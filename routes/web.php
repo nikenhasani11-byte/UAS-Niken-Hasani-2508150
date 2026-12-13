@@ -14,8 +14,10 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RiwayatPesananController;
+use App\Http\Controllers\CustomerDashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 
 // Halaman pengunjung.
 Route::get('/', [HomeController::class, 'beranda'])->name('user.beranda');
@@ -36,11 +38,11 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
 
-    return redirect()->route('user.products');
+    return redirect()->route('user.dashboard');
 })->middleware('auth')->name('dashboard');
 
 Route::get('/katalog-desain', [HomeController::class, 'katalogDesain'])
-    ->middleware('auth')
+    ->middleware(['auth', 'role:pelanggan'])
     ->name('user.products');
 
 Route::middleware('auth')->group(function () {
@@ -74,3 +76,9 @@ Route::resource('desain', DesainController::class);
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/customer/dashboard', [
+    CustomerDashboardController::class,
+    'index'
+])->middleware(['auth', 'role:pelanggan'])
+  ->name('user.dashboard');

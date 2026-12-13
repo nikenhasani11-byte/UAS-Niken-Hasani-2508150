@@ -1,7 +1,4 @@
-  <!-- ==========================================
-         START: Sidebar Component
-         Highly polished, dark-green sticky navigation
-         ========================================== -->
+<!-- SIDEBAR ADMIN AKTIF -->
   <div class="sidebar-wrapper" id="sidebar">
     <!-- Brand Logo / Identity -->
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">

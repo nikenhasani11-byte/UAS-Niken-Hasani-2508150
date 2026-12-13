@@ -1,26 +1,8 @@
+@extends('layout.customer')
 
-@extends('layout.user')
-
-@section('title', 'RupaKa - Katalog Design')
-
+@section('title', 'Products')
+@section('subtitle', 'Temukan berbagai desain kreatif sesuai kebutuhanmu')
 @section('content')
-
-    <!-- START SECTION TOP -->
-    <section class="section-top">
-        <div class="container">
-            <div class="col-lg-10 offset-lg-1 text-center">
-                <div class="section-top-title wow fadeInRight"
-                    data-wow-duration="1s"
-                    data-wow-delay="0.3s"
-                    data-wow-offset="0">
-                    <h1>Products</h1>
-                    <p>Temukan berbagai desain kreatif sesuai kebutuhanmu.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- END SECTION TOP -->
-
 
     <!-- START PRODUCT -->
     <section class="section-padding">
@@ -45,25 +27,6 @@
                     </form>
                 </div>
 
-                <div class="col-lg-6 col-md-6 mb-3">
-                    <form action="{{ route('katalog.index') }}" method="GET">
-                        <select name="kategori"
-                            class="form-control"
-                            onchange="this.form.submit()">
-
-                            <option value="">Semua Kategori</option>
-
-                            @foreach ($kategori as $kat)
-                                <option value="{{ $kat->id }}"
-                                    {{ request('kategori') == $kat->id ? 'selected' : '' }}>
-                                    {{ $kat->nama_kategori }}
-                                </option>
-                            @endforeach
-
-                        </select>
-                    </form>
-                </div>
-
             </div>
             <!-- END PENCARIAN DAN FILTER -->
 
@@ -77,20 +40,29 @@
 
                         <div class="single_course">
 
+                           
                             <!-- GAMBAR PRODUK -->
                             <div class="single_c_img">
 
-                                <img
-                                    src="{{ asset('storage/' . $item->gambar_produk) }}"
-                                    class="img-fluid"
-                                    alt="{{ $item->nama_produk }}"
-                                    onerror="this.src='{{ asset('assetsUser/img/course/1.png') }}'">
+                                @if ($item->gambar_desain)
+                                    <img
+                                        src="{{ asset('storage/' . $item->gambar_desain) }}"
+                                        class="img-fluid"
+                                        alt="{{ $item->nama_produk }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('assetsUser/img/course/1.png') }}';">
+                                @else
+                                    <img
+                                        src="{{ asset('assetsUser/img/course/1.png') }}"
+                                        class="img-fluid"
+                                        alt="Gambar belum tersedia">
+                                @endif
 
                                 <span>
-                                    {{ $item->kategori->nama_kategori ?? 'Tanpa Kategori' }}
+                                    {{ $item->kategori?->nama_kategori ?? 'Tanpa Kategori' }}
                                 </span>
 
                             </div>
+
 
 
                             <!-- NAMA PRODUK -->

@@ -11,12 +11,18 @@ use Illuminate\Support\Facades\DB;
 class PesananController extends Controller
 {
     public function index()
-    {
-        return response()->json(
-            Pesanan::with('user:id,name,email', 'detailPesanan.desain', 'pembayaran', 'permintaanDesain')
-                ->latest()->paginate(20)
-        );
-    }
+{
+    $pesanan = DB::table('pesanan')
+        ->leftJoin('users', 'users.id', '=', 'pesanan.id_pengguna')
+        ->select(
+            'pesanan.*',
+            'users.nama as nama_pelanggan'
+        )
+        ->orderByDesc('pesanan.created_at')
+        ->paginate(20);
+
+    return view('admin.pesanan.index', compact('pesanan'));
+}
 
     public function show(Pesanan $pesanan)
     {

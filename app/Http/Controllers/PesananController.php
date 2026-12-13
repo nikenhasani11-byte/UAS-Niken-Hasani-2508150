@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -15,20 +15,11 @@ class PesananController extends Controller
     public function index()
     {
         $pesanan = DB::table('pesanan')
-            ->leftJoin(
-                'users',
-                'users.id',
-                '=',
-                'pesanan.id_pengguna'
-            )
-            ->select(
-                'pesanan.*',
-                'users.nama as nama_pelanggan'
-            )
-            ->orderByDesc('pesanan.created_at')
-            ->paginate(20);
+            ->where('id_pengguna', auth()->id())
+            ->orderByDesc('created_at')
+            ->paginate(10);
 
-        return view('admin.pesanan.index', compact('pesanan'));
+        return view('user.pesanan.index', compact('pesanan'));
     }
 
     // Menyimpan pesanan dan gambar referensi

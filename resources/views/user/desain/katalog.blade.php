@@ -1,4 +1,4 @@
-@extends('layout.user')
+@extends('layout.customer')
 
 @section('title', 'RupaKa - Katalog Design')
 

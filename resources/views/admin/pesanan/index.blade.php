@@ -31,12 +31,12 @@
                 </thead>
 
                 <tbody>
-                    @forelse ($designs as $index => $item)
+                    @forelse ($pesanan as $index => $item)
 
                         <tr>
                             <!-- Nomor -->
                             <td>
-                                {{ $designs->firstItem() + $index }}
+                                {{ $pesanan->firstItem() + $index }}
                             </td>
 
                             <!-- Gambar -->
@@ -121,7 +121,7 @@
         </div>
 
         <div class="mt-3">
-            {{ $designs->links() }}
+            {{ $pesanan->links() }}
         </div>
 
 

@@ -37,9 +37,13 @@ class DesainController extends Controller
         $data = $this->validatedProductData($request);
 
         if ($request->hasFile('gambar_produk')) {
-            $data['gambar_desain'] = $request
-                ->file('gambar_produk')
-                ->store('desain', 'public');
+
+            $gambar = $request->file('gambar_produk');
+
+            $data['gambar_desain'] = $gambar->store(
+                'desain',
+                'public'
+            );
         }
 
         Desain::create($data);

@@ -1,1 +1,1 @@
-@include('layout.navbar-admin')
+@extends('layout.navbar-admin')
