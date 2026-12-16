@@ -43,6 +43,32 @@
                 </li>
             </ul>
 
+            <!-- Keranjang -->
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('cart.index') }}"
+                    class="sidebar-menu-link {{ request()->routeIs('cart.*') ? 'active' : '' }}"
+                    id="menu-keranjang"
+                    title="Keranjang">
+
+                        <i class="bi bi-cart3"></i>
+                        <span>Keranjang</span>
+
+                        @php
+                            $jumlahKeranjang = collect(session('cart', []))
+                                ->sum('jumlah');
+                        @endphp
+
+                        @if($jumlahKeranjang > 0)
+                            <span class="badge bg-success rounded-pill ms-auto">
+                                {{ $jumlahKeranjang }}
+                            </span>
+                        @endif
+
+                    </a>
+                </li>
+            </ul>
+
             <!-- Pesanan Saya -->
             <ul class="sidebar-menu-list">
                 <li class="sidebar-menu-item">

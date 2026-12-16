@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 class PesananController extends Controller
 {
     // Menampilkan daftar pesanan
+
     public function index()
     {
         $pesanan = DB::table('pesanan')

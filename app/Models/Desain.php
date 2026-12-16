@@ -20,6 +20,10 @@ class Desain extends Model
         'status',
     ];
 
+    public $incrementing = true;
+
+    protected $keyType = 'int';
+    
     // Relasi dengan kategori
     public function kategori()
     {
@@ -40,3 +44,4 @@ class Desain extends Model
         );
     }
 }
+

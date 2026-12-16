@@ -6,8 +6,11 @@ use App\Models\Desain;
 
 class ProductController extends Controller
 {
-    public function show(Desain $desain)
+    public function show($id)
     {
-        return response()->json($desain->load('kategori'));
+        $desain = Desain::with('kategori')
+            ->findOrFail($id);
+
+        return view('user.desain.show', compact('desain'));
     }
 }

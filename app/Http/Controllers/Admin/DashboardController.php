@@ -3,28 +3,48 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\DB;
 use App\Models\Desain;
 use App\Models\Pembayaran;
-use App\Models\Pesanan;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        // Menghitung seluruh desain
         $totalDesain = Desain::count();
-        $pesananSelesai = Pesanan::where('status_pesanan', 'selesai')->count();
-        $pesananBerjalan = Pesanan::whereNotIn('status_pesanan', ['selesai', 'dibatalkan'])->count();
-        $totalPendapatan = Pembayaran::where('status_pembayaran', 'berhasil')->sum('jumlah_bayar');
 
-        // Nama variabel lama disediakan untuk dashboard Blade yang dipertahankan.
-        $totalBuku = $totalDesain;
-        $bukuTersedia = $pesananSelesai;
-        $bukuHabis = $pesananBerjalan;
-        $totalKategori = $totalPendapatan;
+        // Menghitung pesanan yang sudah selesai
+        $pesananSelesai = DB::table('pesanan')
+            ->where('status_pengerjaan', 'selesai')
+            ->count();
+
+        // Menghitung pesanan yang masih dalam proses
+       // Menghitung seluruh pesanan yang belum selesai
+        $pesananBerjalan = DB::table('pesanan')
+            ->where(function ($query) {
+                $query->whereNull('status_pengerjaan')
+                    ->orWhere('status_pengerjaan', '!=', 'selesai');
+            })
+            ->count();
+
+        // Menghitung total pendapatan dari pembayaran berhasil
+        $totalPendapatan = DB::table('pesanan')
+        ->where('status_pengerjaan', 'selesai')
+        ->sum('total_harga');
+
+        $totalRequest = DB::table('request')->count();
+        $requestTerbaru = DB::table('request')
+        ->orderByDesc('created_at')
+        ->limit(5)
+        ->get();
 
         return view('admin.dashboard', compact(
-            'totalBuku', 'bukuTersedia', 'bukuHabis', 'totalKategori',
-            'totalDesain', 'pesananSelesai', 'pesananBerjalan', 'totalPendapatan'
+            'totalDesain',
+            'pesananSelesai',
+            'pesananBerjalan',
+            'totalPendapatan',
+            'requestTerbaru'
         ));
     }
 }

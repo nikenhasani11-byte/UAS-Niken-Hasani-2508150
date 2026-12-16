@@ -82,7 +82,7 @@
                 </div>
 
                 <div class="customer-stat-label">
-                    Total Nilai Pesanan
+                    Total Pembelian
                 </div>
 
                 <div class="customer-stat-money">

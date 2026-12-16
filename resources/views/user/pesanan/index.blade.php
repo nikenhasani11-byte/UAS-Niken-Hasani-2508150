@@ -22,37 +22,39 @@
         </thead>
 
         <tbody>
-            @forelse ($pesanan as $index => $item)
-                <tr>
-                    <td>{{ $pesanan->firstItem() + $index }}</td>
+        @forelse ($pesanan as $index => $item)
+            <tr>
+                <td>{{ $pesanan->firstItem() + $index }}</td>
+                <td>{{ $item->kode_pesanan }}</td>
+                <td>{{ $item->nama_desain }}</td>
+                <td>{{ $item->jumlah }}</td>
+                <td>
+                    Rp {{ number_format($item->total_harga, 0, ',', '.') }}
+                </td>
+                <td>
+                    @if ($item->status_pengerjaan == 'selesai')
+                        <span class="badge bg-success">
+                            Sudah Selesai
+                        </span>
+                    @else
+                        <span class="badge bg-warning text-dark">
+                            Sedang Diproses
+                        </span>
+                    @endif
+                </td>
+                <td>
+                    {{ \Carbon\Carbon::parse($item->created_at)->format('d/m/Y') }}
+                </td>
+            </tr>
 
-                    <td>{{ $item->kode_pesanan }}</td>
-
-                    <td>{{ $item->nama_desain }}</td>
-
-                    <td>{{ $item->jumlah }}</td>
-
-                    <td>
-                        Rp{{ number_format($item->total_harga, 0, ',', '.') }}
-                    </td>
-
-                    <td>
-                        {{ ucfirst(str_replace('_', ' ', $item->status_pesanan)) }}
-                    </td>
-
-                    <td>
-                        {{ date('d/m/Y', strtotime($item->created_at)) }}
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7" class="text-center py-4">
-                        Kamu belum memiliki pesanan.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-
+        @empty
+            <tr>
+                <td colspan="7" class="text-center">
+                    Belum ada pesanan.
+                </td>
+            </tr>
+        @endforelse
+    </tbody>
     </table>
 </div>
 

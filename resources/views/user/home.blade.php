@@ -17,8 +17,11 @@
 					</div>					
 				  </div><!--- END COL -->
 				  <div class="col-lg-6 col-sm-12 col-xs-12">
-					<div class="hero-text-img">
-						<img src="{{ asset('assetsUser/img/home-img2.png') }}" class="img-fluid" alt="" />
+					<div class="hero-text-img" style="text-align: right; transform: translateX(70px);">
+						<img src="{{ asset('assetsUser/img/home-img2.png') }}"
+							class="img-fluid"
+							alt="RupaKa Banner"
+							style="width: 75%; max-width: 850px; height: auto; ">
 					</div>					
 				  </div><!--- END COL -->						  
 				</div><!--- END ROW -->

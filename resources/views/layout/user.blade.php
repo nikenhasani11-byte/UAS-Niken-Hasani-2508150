@@ -8,7 +8,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 		<meta name="description" content="RupaKa">
-		<meta name="keywords" content="perpustakaan, buku, katalog, peminjaman, siperdu">		
+		<meta name="keywords" content="desain, kreatif, visual, produk, jasa desain">		
 		<!-- SITE TITLE -->
 		<title>@yield('title', 'RupaKa')</title>			
 		<!-- Latest Bootstrap min CSS -->
@@ -114,7 +114,7 @@
 				<div class="row">						
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>         
+							<a href="{{ route('user.beranda') }}"></a>         
 							<p>A creative space where imagination meets design. Turn your ideas into beautiful visuals and bring your creative vision to life with Rupaka.</p>
 						</div>			
 					</div><!--- END COL -->						

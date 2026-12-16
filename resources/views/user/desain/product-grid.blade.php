@@ -30,127 +30,99 @@
             </div>
             <!-- END PENCARIAN DAN FILTER -->
 
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ session('success') }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    {{ session('error') }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+                </div>
+            @endif
 
             <!-- START DAFTAR PRODUK -->
             <div class="row">
 
                 @forelse ($designs as $item)
 
-                    <div class="col-lg-4 col-sm-6 col-xs-12 mb-4">
+                    <div class="col-lg-4 col-md-6">
 
-                        <div class="single_course">
+                        <div class="single_c_item">
 
-                           
-                            <!-- GAMBAR PRODUK -->
+                            <!-- Gambar Produk -->
                             <div class="single_c_img">
-
                                 @if ($item->gambar_desain)
                                     <img
                                         src="{{ asset('storage/' . $item->gambar_desain) }}"
                                         class="img-fluid"
                                         alt="{{ $item->nama_produk }}"
-                                        onerror="this.onerror=null; this.src='{{ asset('assetsUser/img/course/1.png') }}';">
-                                @else
-                                    <img
-                                        src="{{ asset('assetsUser/img/course/1.png') }}"
-                                        class="img-fluid"
-                                        alt="Gambar belum tersedia">
+                                    >
                                 @endif
 
                                 <span>
                                     {{ $item->kategori?->nama_kategori ?? 'Tanpa Kategori' }}
                                 </span>
-
                             </div>
 
+                            <!-- Nama Produk -->
+                            <h4>{{ $item->nama_produk }}</h4>
 
+                            <!-- Deskripsi -->
+                            <p>{{ $item->deskripsi }}</p>
 
-                            <!-- NAMA PRODUK -->
-                            <h4>
-                                <a href="{{ url('/produk/' . $item->id) }}">
-                                    {{ $item->nama_produk }}
-                                </a>
-                            </h4>
-
-
-                            <!-- DESKRIPSI -->
+                            <!-- Harga -->
                             <p>
-                                {{ Str::limit($item->deskripsi, 80) }}
+                                Rp{{ number_format($item->harga, 0, ',', '.') }}
                             </p>
 
-
-                            <!-- HARGA -->
-                            <div class="price">
-                                Rp {{ number_format($item->harga, 0, ',', '.') }}
-                            </div>
-
-
-                            <!-- STATUS STOK -->
-                            @if ($item->stok > 0)
-
-                                <div class="price text-success">
-                                    Status - Tersedia ({{ $item->stok }})
-                                </div>
-
-                            @else
-
-                                <div class="price text-danger">
-                                    Status - Habis
-                                </div>
-
-                            @endif
+                            <!-- Tombol Lihat Detail -->
+                            <a href="{{ route('product.show', $item->id_desain) }}"
+                            class="btn btn-outline-success">
+                                Lihat Detail
+                            </a>
 
 
-                            <!-- TOMBOL TAMBAH KERANJANG -->
-                            @if ($item->stok > 0)
+                            <!-- FORM TAMBAH KE KERANJANG -->
+                            <form action="{{ route('cart.add') }}" method="POST">
+                                @csrf
 
-                                <form action="{{ url('/keranjang/tambah') }}"
-                                    method="POST">
+                                <input
+                                    type="hidden"
+                                    name="id_desain"
+                                    value="{{ $item->id_desain }}"
+                                >
 
-                                    @csrf
+                                <input
+                                    type="hidden"
+                                    name="jumlah"
+                                    value="1"
+                                >
 
-                                    <input type="hidden"
-                                        name="id_produk"
-                                        value="{{ $item->id }}">
-
-                                    <button type="submit"
-                                        class="btn btn-primary btn-sm mt-2">
-
-                                        <i class="ti-shopping-cart"></i>
-                                        Tambah ke Keranjang
-
-                                    </button>
-
-                                </form>
-
-                            @else
-
-                                <button class="btn btn-secondary btn-sm mt-2"
-                                    disabled>
-                                    Stok Habis
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-cart-plus"></i>
+                                    Tambah ke Keranjang
                                 </button>
+                            </form>
 
-                            @endif
 
                         </div>
 
                     </div>
-                    <!-- END COL -->
-
 
                 @empty
-
-                    <div class="col-12 text-center">
-
-                        <h4>Belum Ada Design</h4>
-
-                        <p>
-                            Maaf, belum ada desain yang tersedia
-                            atau sesuai dengan pencarian kamu.
-                        </p>
-
-                    </div>
-
+                    <p>Belum ada produk tersedia.</p>
                 @endforelse
 
             </div>

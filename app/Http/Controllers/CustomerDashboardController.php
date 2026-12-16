@@ -15,16 +15,19 @@ class CustomerDashboardController extends Controller
             ->where('id_pengguna', $userId)
             ->count();
 
-        // Pesanan yang sudah selesai
+        // Menghitung pesanan yang sudah selesai
         $pesananSelesai = DB::table('pesanan')
-            ->where('id_pengguna', $userId)
-            ->where('status_pesanan', 'selesai')
+            ->where('id_pengguna', auth()->id())
+            ->where('status_pengerjaan', 'selesai')
             ->count();
 
         // Pesanan yang belum selesai
         $pesananBelumSelesai = DB::table('pesanan')
-            ->where('id_pengguna', $userId)
-            ->where('status_pesanan', '!=', 'selesai')
+            ->where('id_pengguna', auth()->id())
+            ->where(function ($query) {
+                $query->whereNull('status_pengerjaan')
+                    ->orWhere('status_pengerjaan', '!=', 'selesai');
+            })
             ->count();
 
         // Total nilai seluruh pesanan

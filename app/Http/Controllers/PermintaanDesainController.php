@@ -1,10 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\PermintaanDesain;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
-class PermintaanDesain extends Model
+class PermintaanDesainController extends Controller
 {
     protected $table = 'request';
 

@@ -12,19 +12,15 @@
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body">
-
         <div class="table-responsive">
-            <table class="table align-middle">
-
+            <table class="table table-hover align-middle order-list-table">
                 <thead>
-                    <tr>
+                    <tr class="text-center">
                         <th>NO</th>
-                        <th>GAMBAR</th>
+                        <th>ID PESANAN</th>
+                        <th>NAMA PELANGGAN</th>
                         <th>NAMA PRODUK</th>
-                        <th>KATEGORI</th>
-                        <th>DESKRIPSI</th>
-                        <th>HARGA</th>
-                        <th>STOK</th>
+                        <th>TOTAL HARGA</th>
                         <th>STATUS</th>
                         <th>AKSI</th>
                     </tr>
@@ -34,83 +30,76 @@
                     @forelse ($pesanan as $index => $item)
 
                         <tr>
-                            <!-- Nomor -->
-                            <td>
+                            <td class="text-center">
                                 {{ $pesanan->firstItem() + $index }}
                             </td>
-
-                            <!-- Gambar -->
+                            <td class="text-center">
+                                <span class="fw-semibold">
+                                    {{ $item->kode_pesanan }}
+                                </span>
+                            </td>
                             <td>
-                                @if ($item->gambar_desain)
-                                    <img
-                                        src="{{ asset('storage/' . $item->gambar_desain) }}"
-                                        alt="{{ $item->nama_produk }}"
-                                        width="65"
-                                        height="65"
-                                        style="object-fit: cover; border-radius: 8px;"
-                                    >
-                                @else
-                                    <span class="text-muted">Tidak ada gambar</span>
-                                @endif
+                                <div class="fw-semibold">
+                                    {{ $item->nama_pelanggan ?? '-' }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ $item->email ?? '-' }}
+                                </small>
+                            </td>
+                            <td class="text-center">
+                                {{ $item->nama_produk ?? '-' }}
                             </td>
 
-                            <!-- Nama Produk -->
-                            <td>
-                                {{ $item->nama_produk }}
+                            <td class="text-center">
+                                Rp {{ number_format($item->total_harga, 0, ',', '.') }}
                             </td>
 
-                            <!-- Kategori -->
-                            <td>
-                                {{ $item->kategori?->nama_kategori ?? '-' }}
-                            </td>
+                    <td class="text-center">
+                        <form
+                            action="{{ route('admin.pesanan.updateStatus', $item->id_pesanan) }}"
+                            method="POST"
+                        >
+                            @csrf
+                            @method('PATCH')
 
-                            <!-- Deskripsi -->
-                            <td>
-                                {{ \Illuminate\Support\Str::limit($item->deskripsi, 45) }}
-                            </td>
+                            <select
+                                name="status_pengerjaan"
+                                class="form-select form-select-sm mb-2"
+                            >
+                                <option value="sedang_diproses"
+                                    {{ $item->status_pengerjaan == 'sedang_diproses' ? 'selected' : '' }}>
+                                    Sedang Diproses
+                                </option>
 
-                            <!-- Harga -->
-                            <td>
-                                Rp{{ number_format($item->harga, 0, ',', '.') }}
-                            </td>
+                                <option value="selesai"
+                                    {{ $item->status_pengerjaan == 'selesai' ? 'selected' : '' }}>
+                                    Selesai
+                                </option>
+                            </select>
 
-                            <!-- Stok -->
-                            <td>
-                                {{ $item->stok }}
-                            </td>
+                            <button type="submit" class="btn btn-success btn-sm w-100">
+                                Update Status
+                            </button>
+                        </form>
+                    </td>
 
-                            <!-- Status -->
-                            <td>
-                                @if ($item->status == 'tersedia')
-                                    <span class="badge bg-success">
-                                        Tersedia
-                                    </span>
-                                @else
-                                    <span class="badge bg-danger">
-                                        Habis
-                                    </span>
-                                @endif
-                            </td>
-
-                            <!-- Aksi -->
-                            <td>
-                                <a href="{{ route('admin.desain.show', $item->id_desain) }}"
-                                class="btn btn-sm btn-success">
-                                    Detail
-                                </a>
-
-                                <a href="{{ route('admin.desain.edit', $item->id_desain) }}"
-                                class="btn btn-sm btn-warning">
-                                    Edit
-                                </a>
-                            </td>
-                        </tr>
-
+                    <!-- KOLOM AKSI -->
+                    <td class="text-center">
+                        <a
+                            href="{{ route('admin.pesanan.detail', $item->id_pesanan) }}"
+                            class="btn btn-primary btn-sm text-nowrap"
+                        >
+                            <i class="fas fa-eye me-1"></i>
+                            Lihat Detail
+                        </a>
+                    </td>
+                </tr>
                     @empty
 
                         <tr>
-                            <td colspan="9" class="text-center py-4">
-                                Belum ada produk.
+                            <td colspan="7" class="text-center py-4">
+                                Belum ada data pesanan.
                             </td>
                         </tr>
 
@@ -118,6 +107,18 @@
                 </tbody>
 
             </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+
+            <small class="text-muted">
+                Menampilkan {{ $pesanan->firstItem() ?? 0 }}
+                sampai {{ $pesanan->lastItem() ?? 0 }}
+                dari {{ $pesanan->total() }} pesanan
+            </small>
+
+            {{ $pesanan->links() }}
+
         </div>
 
         <div class="mt-3">
