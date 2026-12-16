@@ -1,7 +1,4 @@
 @extends('layout.admin')
-
-@section('title', 'Detail Pesanan')
-
 @section('content')
 
 <div class="container-fluid">
