@@ -71,7 +71,7 @@
         <!-- Checkout -->
         @if ($desain->status == 'tersedia' && $desain->stok > 0)
 
-            <form action="{{ route('checkout.store') }}" method="POST">
+            <form action="{{ route('cart.add') }}"method="POST">
                 @csrf
 
                 <input type="hidden"
